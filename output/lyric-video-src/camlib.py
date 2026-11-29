@@ -1,6 +1,7 @@
 import json, numpy as np
 from scipy.interpolate import PchipInterpolator
-C=json.load(open('work/cam.json'))
+import os
+C=json.load(open(os.environ.get('CAMJSON','work/cam.json')))
 N=len(C['ppx']); FPS=30.0
 yk=C['yawkeys']; yi=PchipInterpolator([a for a,b in yk],[b for a,b in yk])
 ppx=np.array(C['ppx']); ppy=np.array(C['ppy']); roll=np.array(C['roll'])*0.0
